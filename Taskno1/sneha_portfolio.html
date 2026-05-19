@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sneha Chavan | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── RESET & VARIABLES ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink:    #f472b6;
+      --purple:  #a855f7;
+      --dark:    #1a1a2e;
+      --card:    #16213e;
+      --text:    #e2e8f0;
+      --muted:   #94a3b8;
+      --white:   #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(26,26,46,0.92);
+      backdrop-filter: blur(10px);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 40px;
+      border-bottom: 1px solid rgba(244,114,182,0.2);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.9rem; font-weight: 600;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--pink); }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: 90px 40px; max-width: 900px; margin: 0 auto; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 36px;
+      display: inline-block;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      padding-top: 80px;
+      background: radial-gradient(ellipse at 60% 40%, rgba(168,85,247,0.15) 0%, transparent 70%),
+                  radial-gradient(ellipse at 30% 70%, rgba(244,114,182,0.12) 0%, transparent 60%);
+    }
+    .avatar {
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+      margin-bottom: 24px;
+      box-shadow: 0 0 40px rgba(244,114,182,0.35);
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      background: linear-gradient(135deg, var(--white) 30%, var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+    .hero-tagline {
+      color: var(--muted); font-size: 1.1rem; max-width: 480px;
+      margin-bottom: 32px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      padding: 12px 28px; border-radius: 50px;
+      font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(244,114,182,0.4);
+    }
+    .btn-outline {
+      border: 2px solid var(--pink); color: var(--pink);
+      background: transparent;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(244,114,182,0.45); }
+
+    /* ── ABOUT ── */
+    #about .about-card {
+      background: var(--card);
+      border: 1px solid rgba(244,114,182,0.15);
+      border-radius: 20px;
+      padding: 36px;
+      display: flex; gap: 36px; align-items: center;
+      flex-wrap: wrap;
+    }
+    .about-avatar {
+      width: 110px; height: 110px; flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .about-text h3 { color: var(--pink); margin-bottom: 8px; font-size: 1.2rem; }
+    .about-text p  { color: var(--muted); }
+
+    /* ── SKILLS ── */
+    #skills .skills-grid {
+      display: flex; flex-wrap: wrap; gap: 14px;
+    }
+    .skill-badge {
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(244,114,182,0.4);
+      background: rgba(244,114,182,0.08);
+      color: var(--pink);
+      font-weight: 700; font-size: 0.9rem;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .skill-badge:hover {
+      background: rgba(244,114,182,0.2);
+      transform: scale(1.05);
+    }
+
+    /* ── PROJECTS ── */
+    #projects .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid rgba(168,85,247,0.2);
+      border-radius: 18px;
+      padding: 28px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(168,85,247,0.25);
+    }
+    .project-icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .project-card h3 { color: var(--white); margin-bottom: 8px; }
+    .project-card p  { color: var(--muted); font-size: 0.9rem; }
+
+    /* ── RESUME ── */
+    #resume .resume-box {
+      background: var(--card);
+      border: 1px solid rgba(244,114,182,0.2);
+      border-radius: 20px;
+      padding: 36px;
+      text-align: center;
+    }
+    #resume .resume-box p { color: var(--muted); margin-bottom: 24px; }
+    .resume-icon { font-size: 3rem; margin-bottom: 14px; }
+
+    /* ── CONTACT ── */
+    #contact .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid rgba(168,85,247,0.2);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex; align-items: center; gap: 16px;
+      transition: transform 0.3s;
+    }
+    .contact-card:hover { transform: translateY(-4px); }
+    .contact-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+    .contact-card h4 { color: var(--pink); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+    .contact-card p  { color: var(--text); font-size: 0.95rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 28px;
+      border-top: 1px solid rgba(244,114,182,0.12);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* ── FADE-IN ANIMATION ── */
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 16px; }
+      section { padding: 70px 20px; }
+      .about-card { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">SC</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="avatar">👩‍💻</div>
+    <h1 class="hero-name">Sneha Chavan</h1>
+    <p class="hero-tagline">Fresher & Aspiring Professional · Eager to Learn & Grow in a Dynamic Organization</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary">Contact Me</a>
+      <a href="#resume" class="btn btn-outline">My Resume</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-card fade-in">
+      <div class="about-avatar">🙋‍♀️</div>
+      <div class="about-text">
+        <h3>Hi, I'm Sneha!</h3>
+        <p>
+          I am a fresher looking to obtain a responsible position in an organization where I can
+          contribute my best knowledge. I completed my SSC from Swami Shamanand Highschool and
+          my HSC from S S S Multipurpose Technical Junior College. I am passionate about reading,
+          continuous learning, and personal growth.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 class="section-title">My Skills</h2>
+    <div class="skills-grid fade-in">
+      <span class="skill-badge">📚 Reading</span>
+      <span class="skill-badge">🧠 Quick Learning</span>
+      <span class="skill-badge">🤝 Team Work</span>
+      <span class="skill-badge">🗣️ Communication</span>
+      <span class="skill-badge">⏰ Time Management</span>
+      <span class="skill-badge">💡 Problem Solving</span>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid fade-in">
+      <div class="project-card">
+        <div class="project-icon">🌐</div>
+        <h3>Personal Portfolio</h3>
+        <p>Built a one-page personal portfolio website using HTML & CSS to showcase my profile and skills.</p>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">📝</div>
+        <h3>School Project</h3>
+        <p>Academic project completed as part of HSC curriculum demonstrating research and presentation skills.</p>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">📖</div>
+        <h3>Learning Journal</h3>
+        <p>Maintained a personal learning journal tracking new skills, notes, and daily progress.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume">
+    <h2 class="section-title">Resume</h2>
+    <div class="resume-box fade-in">
+      <div class="resume-icon">📄</div>
+      <p>Download my resume to learn more about my academic background, skills, and career objective.</p>
+      <a href="#" class="btn btn-primary" onclick="alert('Attach your PDF resume file here!')">
+        ⬇️ Download Resume (PDF)
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">Contact Me</h2>
+    <div class="contact-grid fade-in">
+      <div class="contact-card">
+        <div class="contact-icon">📧</div>
+        <div>
+          <h4>Email</h4>
+          <p>snehachavan854@gmail.com</p>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <p>9356878487</p>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>Asalfa Village, Ghatkopar (W), Mumbai 84</p>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🎂</div>
+        <div>
+          <h4>Date of Birth</h4>
+          <p>19 June 2005</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Sneha Chavan · Made with ❤️ in Mumbai</p>
+  </footer>
+
+  <!-- SCROLL ANIMATION SCRIPT -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
